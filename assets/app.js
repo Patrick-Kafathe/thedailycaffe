@@ -61,7 +61,7 @@
     new IntersectionObserver(es => seen = es[0].isIntersecting, { threshold: .3 }).observe(box);
     const fit = () => box.classList.toggle('fits', rail.scrollWidth <= rail.clientWidth + 4);
     new ResizeObserver(fit).observe(rail); fit();
-    if (!still) setInterval(() => { if (seen && !hover && !document.hidden && Date.now() > hold && rail.classList.contains('rail') && !box.classList.contains('fits')) step(1); }, +rail.dataset.rail || 5500);
+    if (!still) setInterval(() => { if (seen && !hover && !document.hidden && !$('dialog[open]') && Date.now() > hold && rail.classList.contains('rail') && !box.classList.contains('fits')) step(1); }, +rail.dataset.rail || 5500);
   });
 
   // sections rise into view as you scroll
@@ -102,11 +102,56 @@
       f.cart.value = JSON.stringify(Object.fromEntries(Object.entries(cart).map(([k, v]) => [k, v.q])));
     }
   }
+  // pop-up with details for dishes, drinks and branches
+  const modal = document.createElement('dialog'); modal.className = 'modal';
+  modal.innerHTML = '<button type="button" class="m-close" aria-label="Close">✕</button><div></div>';
+  document.body.appendChild(modal);
+  const content = modal.lastElementChild;
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  modal.addEventListener('click', e => { if (e.target === modal || e.target.closest('.m-close')) modal.close(); });
+  const show = () => { $$('.ph img', content).forEach(i => i.loading = 'eager'); modal.showModal(); modal.scrollTop = 0; };
+  function showDish(card) {
+    const bar = card.tagName === 'LI', add = $('.add', card);
+    const pic = el('span', 'ph m-photo'), img = $('.ph img', card);
+    if (img) { const i = el('img'); i.referrerPolicy = 'no-referrer'; i.src = img.src; i.alt = img.alt; pic.appendChild(i); }
+    const body = el('div', 'm-body');
+    const section = card.closest('section')?.querySelector('h2');
+    if (section) body.appendChild(el('small', '', section.textContent.trim()));
+    body.append(el('h3', '', $(bar ? 'div b' : 'h4', card).textContent), el('p', '', $(bar ? 'div span' : '.body p', card)?.textContent || ''), el('strong', 'm-price', $(bar ? 'em' : '.foot b', card).textContent));
+    const actions = el('div', 'm-actions');
+    if (add) {
+      let n = 1;
+      const qty = el('div', 'qty'), count = el('b', '', '1'), go = el('button', 'btn');
+      const label = () => { count.textContent = n; go.textContent = 'Add to order · ' + money(n * +add.dataset.p); };
+      const btn = (t, d, name) => { const b = el('button', '', t); b.type = 'button'; b.ariaLabel = name; b.onclick = () => { n = Math.min(50, Math.max(1, n + d)); label(); }; return b; };
+      go.type = 'button'; go.onclick = () => { addToCart(add.dataset.id, add.dataset.n, +add.dataset.p, n); modal.close(); open(true); };
+      qty.append(btn('−', -1, 'Less'), count, btn('+', 1, 'More')); label(); actions.append(qty, go);
+    } else { const a = el('a', 'btn', 'Reserve a table'); a.href = location.pathname.endsWith('.html') ? 'book.html' : 'book.php'; actions.appendChild(a); }
+    body.appendChild(actions);
+    content.replaceChildren(pic, body); show();
+  }
+  const POP = '.card.item, .barlist li, [data-pop]';
+  const openFrom = card => {
+    if (card.dataset.pop) { const t = document.getElementById(card.dataset.pop); if (!t) return false; content.replaceChildren(t.content.cloneNode(true)); show(); }
+    else showDish(card);
+    return true;
+  };
+  $$(POP).forEach(c => { c.classList.add('popable'); if (c.tagName !== 'A') c.tabIndex = 0; });
+  document.addEventListener('click', e => {
+    const card = e.target.closest(POP); if (!card || e.target.closest('button')) return;
+    const link = e.target.closest('a'); if (link && link !== card) return;
+    if (openFrom(card)) e.preventDefault();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches?.(POP) && e.target.tagName !== 'A') openFrom(e.target); });
+
+  function addToCart(id, name, price, qty) {
+    cart[id] = cart[id] || { n: name, p: price, q: 0 };
+    cart[id].q += qty; draw();
+    const c = $('#cartCount'); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump');
+  }
   document.addEventListener('click', e => {
     const b = e.target.closest('.add'); if (!b) return;
-    const id = b.dataset.id; cart[id] = cart[id] || { n: b.dataset.n, p: +b.dataset.p, q: 0 };
-    cart[id].q++; draw(); b.classList.add('done'); b.textContent = 'Added ✓';
-    const c = $('#cartCount'); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump');
+    addToCart(b.dataset.id, b.dataset.n, +b.dataset.p, 1); b.classList.add('done'); b.textContent = 'Added ✓';
     setTimeout(() => { b.classList.remove('done'); b.textContent = '+ Add'; }, 900);
   });
   const open = v => { $('#drawer').classList.toggle('open', v); $('#shade').classList.toggle('on', v); };

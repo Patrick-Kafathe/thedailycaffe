@@ -35,7 +35,11 @@
       set(el.querySelector('h1, h3'), o.title); set(el.querySelector('.b-text p'), o.body); photo(el.querySelector('.ph'), o.image);
     });
   }
-  for (const [id, o] of Object.entries(d.branches || {})) if (o.whatsapp && window.WA) window.WA[id] = o.whatsapp.replace(/\D/g, '');
+  for (const [id, o] of Object.entries(d.branches || {})) {
+    if (!o.whatsapp) continue;
+    const n = o.whatsapp.replace(/\D/g, ''); if (window.WA) window.WA[id] = n;
+    [document, ...[...all('template')].map(t => t.content)].forEach(root => root.querySelectorAll('[data-wab="' + +id + '"]').forEach(a => a.href = 'https://wa.me/' + n));
+  }
   if (d.announcement != null) set(document.querySelector('.topbar span'), d.announcement);
   document.dispatchEvent(new Event('contentchange'));
 })();
