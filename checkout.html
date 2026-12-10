@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout | The Daily Café &amp; Bistro</title>
+<meta name="description" content="The Daily Café &amp; Bistro is an all-day dining restaurant in Nairobi. Our menu is developed from scratch in-house for breakfast, lunch and dinner, with freshly baked pastries and cakes, specialty coffee and a bar. Each branch has its own design and character, shaped around its neighbourhood."><meta name="theme-color" content="#082539">
+<link rel="icon" href="assets/icon.png"><link rel="stylesheet" href="assets/style.css"></head><body>
+<div id="splash" aria-hidden="true"><img src="assets/logo.png" alt=""><i></i></div>
+<div class="topbar"><div class="wrap"><span>Happy Hour daily 5–8 PM at Sarit, Prestige &amp; Gigiri</span><a href="tel:0703452830">Call 0703 452830</a></div></div><header class="head"><div class="wrap">
+  <a class="logo" href="index.html"><img src="assets/logo.png" alt="The Daily Café &amp; Bistro"></a>
+  <nav id="nav"><a href="index.html">Home</a><a href="menu.html">Menu</a><a href="bar.html">Bar &amp; Wine</a><a href="branches.html">Branches</a><a href="book.html">Reservations</a><a href="contact.html">Contact</a></nav>
+  <button class="cartbtn" id="cartOpen" aria-label="Open cart"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 10V6a3 3 0 016 0v4"/></svg><em id="cartCount">0</em></button>
+  <button class="burger" id="navBtn" aria-label="Menu">☰</button>
+</div></header><main>
+<section class="pagehead"><div class="wrap"><h1>Checkout</h1><p>Check your order, choose your branch and we’ll take it from there.</p></div></section>
+<section class="wrap sec split top">
+<div class="card pad"><h3>Your order</h3><div id="checkoutList"></div><p class="row"><span>Subtotal</span><b id="coSub">KES 0</b></p><p class="row"><span>Delivery fee</span><b id="coFee">—</b></p><p class="row total"><span>Total</span><b id="coTotal">KES 0</b></p><a href="menu.html">+ Add more dishes</a></div>
+<div class="card pad"><form class="form" id="checkout" data-wa="order"><input type="hidden" name="cart">
+<label class="full">Branch<select name="branch_id" required><option value="1" data-fee="0">Sarit Centre — Westlands</option><option value="2" data-fee="0">Nairobi Hospital — Hurlingham</option><option value="3" data-fee="0">Gigiri Courtyard — Gigiri</option><option value="4" data-fee="0">Prestige Plaza — Ngong Road</option><option value="5" data-fee="0">Jalaram (Vegetarian) — Westlands</option></select></label>
+<label>How<select name="type"><option value="delivery">Delivery</option><option value="pickup">Pickup</option></select></label>
+<label>Pay with<select name="payment"><option value="mpesa">M-Pesa</option><option value="cash">Cash</option></select></label>
+<label>Name<input name="name" required maxlength="80" value=""></label>
+<label>Phone<input name="phone" type="tel" required value="" placeholder="07xx xxx xxx"></label>
+<label class="full" id="addr">Delivery address<input name="address" maxlength="300" value="" placeholder="Estate, building, floor, landmark"></label>
+<label class="full">Notes for the kitchen<textarea name="notes" rows="2" maxlength="500"></textarea></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off">
+<button class="btn full">Send order on WhatsApp</button></form>
+<p class="note">Prefer a delivery app?</p><div class="btns"><a class="btn line" target="_blank" rel="noopener" href="https://food.bolt.eu/en/320-nairobi/p/190434-the-daily-cafe-bistro-sarit/">Bolt Food · Sarit Centre</a><a class="btn line" target="_blank" rel="noopener" href="https://food.bolt.eu/en/320-nairobi/p/190450-the-daily-cafe-bistro-prestige/">Bolt Food · Prestige Plaza</a></div></div></section>
+</main>
+<footer><div class="wrap fgrid">
+  <div><img src="assets/logo.png" alt="" class="flogo"><p>Sourced locally. Made in-house.</p><div class="soc"><a href="https://www.instagram.com/thedailycafeke/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/p/The-Daily-Cafe-Bistro-100054235790520/" target="_blank" rel="noopener">Facebook</a><a href="https://x.com/thedailycafeke" target="_blank" rel="noopener">X</a><a href="https://www.linkedin.com/company/the-daily-cafe-bistro" target="_blank" rel="noopener">LinkedIn</a></div></div>
+  <div><h5>Explore</h5><a href="menu.html">Menu</a><a href="bar.html">Bar & Wine</a><a href="book.html">Reserve a table</a><a href="contact.html">Contact us</a></div>
+  <div><h5>Branches</h5><a href="branches.html#b1">Sarit Centre</a><a href="branches.html#b2">Nairobi Hospital</a><a href="branches.html#b3">Gigiri Courtyard</a><a href="branches.html#b4">Prestige Plaza</a><a href="branches.html#b5">Jalaram (Vegetarian)</a></div>
+  <div><h5>Contact</h5><a href="tel:0703452830">0703 452830</a><a href="mailto:info@paprika.co.ke">info@paprika.co.ke</a><a href="https://wa.me/254703452830" target="_blank" rel="noopener">WhatsApp us</a></div>
+</div><div class="wrap legal">© 2026 The Daily Café &amp; Bistro · <a href="admin.html">Staff login</a></div></footer>
+<a class="wa" href="https://wa.me/254703452830" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v12H9l-5 4z"/></svg></a>
+<div class="mbar"><a href="menu.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 6 0 0116 0zM3 14h18M5 17h14a3 3 0 01-3 3H8a3 3 0 01-3-3z"/></svg>Menu</a><a href="book.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v15H4zM4 10h16M8 3v5M16 3v5"/></svg>Reserve</a><a href="branches.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-12a7 7 0 00-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Branches</a><a href="checkout.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 10V6a3 3 0 016 0v4"/></svg>Cart</a></div>
+<aside id="drawer" aria-label="Your order"><div class="dhead"><b>Your order</b><button id="cartClose" aria-label="Close">✕</button></div><div id="drawerList"></div><div class="dfoot"><div class="row"><span>Subtotal</span><b id="drawerTotal">KES 0</b></div><a class="btn full" href="checkout.html">Checkout</a></div></aside>
+<div id="shade"></div><script src="assets/app.js"></script><script src="assets/static.js"></script><script src="assets/overrides.js"></script></body></html>

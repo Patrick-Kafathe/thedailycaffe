@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Admin | The Daily Café &amp; Bistro</title><link rel="stylesheet" href="assets/admin.css">
+<style>[hidden]{display:none!important}details{margin-bottom:8px}summary{cursor:pointer;font-weight:600}.row2{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:6px}label.check{display:flex;gap:8px;align-items:center;margin-top:6px}label.check input{width:auto}.bar{position:sticky;bottom:0;background:#fff;border-top:1px solid #e5ddd0;padding:12px}</style></head><body>
+<form class="login card" id="login"><img src="assets/logo.png" alt=""><h2>Admin login</h2><p class="alert" id="bad" hidden>Wrong password.</p><label>Password<input type="password" id="pw" required autofocus></label><button class="btn">Log in</button></form>
+<main id="panel" hidden>
+<h1>Website admin</h1><p class="muted">Edit below, then publish at the bottom. Orders and reservations arrive on each branch's WhatsApp.</p>
+<div class="filters"><input type="search" id="find" placeholder="Search…"></div>
+<h2>Announcement</h2><input id="announcement">
+<h2>Branch WhatsApp numbers</h2><div id="branches"></div>
+<h2>Banners</h2><div id="banners"></div>
+<h2>Menu items</h2><div id="items"></div>
+<div class="bar card"><h2>Publish</h2><div class="form"><label>GitHub repository (owner/name)<input id="repo" placeholder="yourname/thedaily"></label><label>GitHub access token<input id="token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+<button class="btn" id="publish" type="button">Publish to GitHub</button><button class="btn line" id="download" type="button">Or download data.json</button></div><p id="msg"></p></div>
+</main><script src="assets/admin-static.js"></script></body></html>
