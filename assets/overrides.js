@@ -2,7 +2,7 @@
 (async function () {
   let d;
   try { d = await (await fetch('data.json', { cache: 'no-store' })).json(); } catch (e) { return; }
-  const all = s => document.querySelectorAll(s), https = u => /^https:\/\//.test(u || '');
+  const all = s => document.querySelectorAll(s), https = u => /^(https:\/\/|images\/[\w.-]+$)/.test(u || '');
   const photo = (box, url) => {
     if (!box || !https(url)) return;
     let img = box.querySelector('img');

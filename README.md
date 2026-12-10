@@ -8,6 +8,7 @@ To publish changes you need a GitHub fine-grained token: GitHub > Settings > Dev
 Personal access tokens > Fine-grained tokens > Generate. Choose only this repository, and set
 Repository permissions > Contents > Read and write. Never save the token inside the repository.
 
-Uploading a new copy of these files replaces `data.json` and your published changes. Leave `data.json` out when updating.
+In admin: open Settings to enter the repository and token, make edits, then press Save changes.
+When updating the site files, leave `data.json` out and keep the `images` folder, or your changes are lost.
 
 Orders and reservations open WhatsApp. For an order inbox and tracking, use the PHP version on web hosting.
